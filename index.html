@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Radar Gamer | Caça-Promoções</title>
+  <meta name="description" content="Encontre as melhores promoções de jogos de PC com preços em reais, filtros por desconto e ordenação personalizada." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>🎮 Radar Gamer</h1>
+      <p>Sua central de ofertas. Encontre os melhores jogos pelo menor preço.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section aria-labelledby="titulo-filtros">
+      <h2 id="titulo-filtros" class="sr-only">Filtros de busca</h2>
+
+      <form id="form-busca" class="filtros" novalidate>
+        <div class="campo campo-titulo">
+          <label for="titulo">Nome do jogo</label>
+          <input id="titulo" name="titulo" type="search" placeholder="Ex.: Batman, Doom..." autocomplete="off" />
+        </div>
+
+        <div class="campo">
+          <label for="preco-max">Preço máx. (R$)</label>
+          <input id="preco-max" name="preco-max" type="number" min="0" max="1000" step="10" value="100" inputmode="numeric" />
+        </div>
+
+        <div class="campo">
+          <label for="preco-min">Preço mín. (R$)</label>
+          <input id="preco-min" name="preco-min" type="number" min="0" max="1000" step="10" value="0" inputmode="numeric" />
+        </div>
+
+        <div class="campo">
+          <label for="desconto-min">Desconto mín. (%)</label>
+          <input id="desconto-min" name="desconto-min" type="number" min="0" max="100" step="10" value="0" inputmode="numeric" />
+        </div>
+
+        <div class="campo">
+          <label for="loja">Loja</label>
+          <select id="loja" name="loja">
+            <option value="">Todas as lojas</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="ordenar">Ordenar por</label>
+          <select id="ordenar" name="ordenar">
+            <option value="Deal Rating">Melhor avaliação</option>
+            <option value="PriceClient">Menor preço (R$)</option>
+            <option value="SavingsClient">Maior desconto (%)</option>
+            <option value="Recent">Mais recentes</option>
+            <option value="Title">Título (A-Z)</option>
+          </select>
+        </div>
+
+        <div class="acoes-form">
+          <button type="submit" class="btn-primario">Buscar ofertas</button>
+          <button type="button" id="btn-limpar" class="btn-secundario">Limpar</button>
+        </div>
+      </form>
+
+      <p id="aviso-cotacao" class="aviso-cotacao" hidden></p>
+    </section>
+
+    <section aria-labelledby="titulo-resultados">
+      <div class="header-resultados">
+        <h2 id="titulo-resultados" class="sr-only">Resultados</h2>
+        <p id="contador-resultados" class="contador" hidden></p>
+      </div>
+      
+      <p id="status" class="status" role="status" aria-live="polite" hidden></p>
+      <div id="lista-ofertas" class="lista-ofertas" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      Dados fornecidos por <a href="https://www.cheapshark.com/" target="_blank" rel="noopener noreferrer">CheapShark</a>.
+      Cotações por <a href="https://docs.awesomeapi.com.br/" target="_blank" rel="noopener noreferrer">AwesomeAPI</a>.
+    </p>
+    <p>Radar Gamer &copy; <span id="ano-atual"></span> - Projeto Acadêmico</p>
+  </footer>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
