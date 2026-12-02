@@ -1,6 +1,9 @@
 const CHEAPSHARK_URL = "https://www.cheapshark.com/api/1.0";
 const CAMBIO_URL = "https://economia.awesomeapi.com.br/json/last/USD-BRL";
 
+// Proxy público para contornar o bloqueio de CORS da CheapShark em redes externas
+const CORS_PROXY = "https://api.allorigins.win/raw?url=";
+
 export async function buscarOfertas({
   title = "",
   upperPrice = 20,
@@ -16,8 +19,10 @@ export async function buscarOfertas({
   if (title && title.trim()) params.set("title", title.trim());
   if (storeID) params.set("storeID", storeID);
 
-  const url = `${CHEAPSHARK_URL}/deals?${params.toString()}`;
-  const resposta = await fetch(url);
+  const urlOriginal = `${CHEAPSHARK_URL}/deals?${params.toString()}`;
+  const urlComProxy = `${CORS_PROXY}${encodeURIComponent(urlOriginal)}`;
+  
+  const resposta = await fetch(urlComProxy);
 
   if (!resposta.ok) {
     throw new Error("Não foi possível carregar as ofertas. Tente novamente.");
@@ -27,12 +32,16 @@ export async function buscarOfertas({
 }
 
 export async function buscarLojas() {
-  const resposta = await fetch(`${CHEAPSHARK_URL}/stores`);
+  const urlOriginal = `${CHEAPSHARK_URL}/stores`;
+  const urlComProxy = `${CORS_PROXY}${encodeURIComponent(urlOriginal)}`;
+
+  const resposta = await fetch(urlComProxy);
   if (!resposta.ok) throw new Error("Falha ao carregar as lojas.");
   return resposta.json();
 }
 
 export async function buscarCotacaoUSDparaBRL() {
+  // A AwesomeAPI não costuma ter problemas de CORS, então mantemos a chamada direta
   const resposta = await fetch(CAMBIO_URL);
   if (!resposta.ok) throw new Error("Não foi possível obter a cotação do dólar.");
   
