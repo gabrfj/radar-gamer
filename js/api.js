@@ -1,8 +1,8 @@
 const CHEAPSHARK_URL = "https://www.cheapshark.com/api/1.0";
 const CAMBIO_URL = "https://economia.awesomeapi.com.br/json/last/USD-BRL";
 
-// Novo proxy CORS público e estável
-const CORS_PROXY = "https://corsproxy.io/?url=";
+// O SEU proxy personalizado no Cloudflare Workers (não esqueça do /?url= no final)
+const CORS_PROXY = "https://proxy-radar.jgabrielfsajatoba.workers.dev/?url=";
 
 export async function buscarOfertas({
   title = "",
