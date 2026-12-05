@@ -1,8 +1,8 @@
 const CHEAPSHARK_URL = "https://www.cheapshark.com/api/1.0";
 const CAMBIO_URL = "https://economia.awesomeapi.com.br/json/last/USD-BRL";
 
-// Proxy público para contornar o bloqueio de CORS da CheapShark em redes externas
-const CORS_PROXY = "https://api.allorigins.win/raw?url=";
+// Novo proxy CORS público e estável
+const CORS_PROXY = "https://corsproxy.io/?url=";
 
 export async function buscarOfertas({
   title = "",
@@ -41,7 +41,6 @@ export async function buscarLojas() {
 }
 
 export async function buscarCotacaoUSDparaBRL() {
-  // A AwesomeAPI não costuma ter problemas de CORS, então mantemos a chamada direta
   const resposta = await fetch(CAMBIO_URL);
   if (!resposta.ok) throw new Error("Não foi possível obter a cotação do dólar.");
   
