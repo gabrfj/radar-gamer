@@ -1,7 +1,8 @@
 const CHEAPSHARK_URL = "https://www.cheapshark.com/api/1.0";
 const CAMBIO_URL = "https://economia.awesomeapi.com.br/json/last/USD-BRL";
 
-const CORS_PROXY = "https://proxy.cors.dev/";
+// Proxy estável que não bloqueia a API do CheapShark
+const CORS_PROXY = "https://api.codetabs.com/v1/proxy?quest=";
 
 export async function buscarOfertas({
   title = "",
