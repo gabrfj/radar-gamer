@@ -102,9 +102,9 @@ function carregarFiltrosSalvos() {
   try {
     const filtros = JSON.parse(salvo);
     inputTitulo.value = filtros.titulo || "";
-    inputPrecoMax.value = filtros.precoMax || "100";
-    inputPrecoMin.value = filtros.precoMin || "0";
-    inputDescontoMin.value = filtros.descontoMin || "0";
+    inputPrecoMax.value = filtros.precoMax || ""; // Agora fica vazio se não tiver valor
+    inputPrecoMin.value = filtros.precoMin || ""; // Agora fica vazio se não tiver valor
+    inputDescontoMin.value = filtros.descontoMin || ""; // Agora fica vazio se não tiver valor
     if (filtros.ordenar) selectOrdenar.value = filtros.ordenar;
     
     setTimeout(() => {
@@ -219,13 +219,16 @@ async function executarBusca(event) {
     await garantirCotacao();
 
     const taxaSegura = cotacao ? cotacao.taxa : 5.0; 
-    const valorMaxReais = Number(inputPrecoMax.value);
-    const valorMinReais = Number(inputPrecoMin.value);
+    
+    // Se o campo estiver vazio, a variável fica null
+    const valorMaxReais = inputPrecoMax.value ? Number(inputPrecoMax.value) : null;
+    const valorMinReais = inputPrecoMin.value ? Number(inputPrecoMin.value) : null;
     
     const filtros = {
       title: inputTitulo.value,
-      upperPrice: valorMaxReais > 0 ? Number((valorMaxReais / taxaSegura).toFixed(2)) : 50,
-      lowerPrice: valorMinReais > 0 ? Number((valorMinReais / taxaSegura).toFixed(2)) : 0,
+      // Se for null, envia undefined para a API ignorar o filtro
+      upperPrice: valorMaxReais ? Number((valorMaxReais / taxaSegura).toFixed(2)) : undefined,
+      lowerPrice: valorMinReais ? Number((valorMinReais / taxaSegura).toFixed(2)) : 0,
       storeID: selectLoja.value,
       sortBy: selectOrdenar.value,
     };
@@ -259,11 +262,8 @@ async function executarBusca(event) {
 form.addEventListener("submit", executarBusca);
 
 btnLimpar.addEventListener("click", () => {
-  form.reset();
+  form.reset(); // Isso já limpa todos os inputs, já que removemos os value no HTML
   localStorage.removeItem("radarGamerFiltros");
-  inputPrecoMax.value = "100";
-  inputPrecoMin.value = "0";
-  inputDescontoMin.value = "0";
   executarBusca();
 });
 
